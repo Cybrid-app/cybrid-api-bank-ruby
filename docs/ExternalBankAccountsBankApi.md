@@ -265,6 +265,7 @@ opts = {
   bank_guid: 'bank_guid_example', # String | Comma separated bank_guids to list external_bank_accounts for.
   customer_guid: 'customer_guid_example', # String | Comma separated customer_guids to list external_bank_accounts for.
   counterparty_guid: 'counterparty_guid_example', # String | Comma separated counterparty_guids to list external_bank_accounts for.
+  holder_guid: 'holder_guid_example', # String | Comma separated guids of the direct holder (customer, counterparty or bank) to list external_bank_accounts for. A customer guid matches only the external_bank_accounts the customer holds itself, not those of its counterparties.
   asset: 'asset_example', # String | Comma separated assets to list external_bank_accounts for.
   state: 'state_example' # String | Comma separated states to list external_bank_accounts for. Filtering by \"completed\" and \"unverified\" states is only supported for individual customer accounts.
 }
@@ -306,6 +307,7 @@ end
 | **bank_guid** | **String** | Comma separated bank_guids to list external_bank_accounts for. | [optional] |
 | **customer_guid** | **String** | Comma separated customer_guids to list external_bank_accounts for. | [optional] |
 | **counterparty_guid** | **String** | Comma separated counterparty_guids to list external_bank_accounts for. | [optional] |
+| **holder_guid** | **String** | Comma separated guids of the direct holder (customer, counterparty or bank) to list external_bank_accounts for. A customer guid matches only the external_bank_accounts the customer holds itself, not those of its counterparties. | [optional] |
 | **asset** | **String** | Comma separated assets to list external_bank_accounts for. | [optional] |
 | **state** | **String** | Comma separated states to list external_bank_accounts for. Filtering by \&quot;completed\&quot; and \&quot;unverified\&quot; states is only supported for individual customer accounts. | [optional] |
 

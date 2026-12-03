@@ -258,6 +258,7 @@ opts = {
   bank_guid: 'bank_guid_example', # String | Comma separated bank_guids to list external_wallets for.
   customer_guid: 'customer_guid_example', # String | Comma separated customer_guids to list external_wallets for.
   counterparty_guid: 'counterparty_guid_example', # String | Comma separated counterparty_guids to list external_wallets for.
+  holder_guid: 'holder_guid_example', # String | Comma separated guids of the direct holder (customer, counterparty or bank) to list external_wallets for. A customer guid matches only the external_wallets the customer holds itself, not those of its counterparties.
   asset: 'asset_example', # String | Comma separated assets to list external_wallets for.
   state: 'state_example' # String | Comma separated states to list external_wallets for.
 }
@@ -300,6 +301,7 @@ end
 | **bank_guid** | **String** | Comma separated bank_guids to list external_wallets for. | [optional] |
 | **customer_guid** | **String** | Comma separated customer_guids to list external_wallets for. | [optional] |
 | **counterparty_guid** | **String** | Comma separated counterparty_guids to list external_wallets for. | [optional] |
+| **holder_guid** | **String** | Comma separated guids of the direct holder (customer, counterparty or bank) to list external_wallets for. A customer guid matches only the external_wallets the customer holds itself, not those of its counterparties. | [optional] |
 | **asset** | **String** | Comma separated assets to list external_wallets for. | [optional] |
 | **state** | **String** | Comma separated states to list external_wallets for. | [optional] |
 
