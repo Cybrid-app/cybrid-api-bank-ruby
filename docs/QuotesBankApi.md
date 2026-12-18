@@ -11,7 +11,7 @@ All URIs are relative to *https://bank.sandbox.cybrid.app*
 
 ## create_quote
 
-> <QuoteBankModel> create_quote(post_quote_bank_model)
+> <QuoteBankModel> create_quote(post_quote_bank_model, opts)
 
 Create Quote
 
@@ -33,10 +33,13 @@ end
 
 api_instance = CybridApiBank::QuotesBankApi.new
 post_quote_bank_model = CybridApiBank::PostQuoteBankModel.new # PostQuoteBankModel | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key, such as a UUID, that identifies this request and any retries of it.
+}
 
 begin
   # Create Quote
-  result = api_instance.create_quote(post_quote_bank_model)
+  result = api_instance.create_quote(post_quote_bank_model, opts)
   p result
 rescue CybridApiBank::ApiError => e
   puts "Error when calling QuotesBankApi->create_quote: #{e}"
@@ -47,12 +50,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<QuoteBankModel>, Integer, Hash)> create_quote_with_http_info(post_quote_bank_model)
+> <Array(<QuoteBankModel>, Integer, Hash)> create_quote_with_http_info(post_quote_bank_model, opts)
 
 ```ruby
 begin
   # Create Quote
-  data, status_code, headers = api_instance.create_quote_with_http_info(post_quote_bank_model)
+  data, status_code, headers = api_instance.create_quote_with_http_info(post_quote_bank_model, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <QuoteBankModel>
@@ -66,6 +69,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **post_quote_bank_model** | [**PostQuoteBankModel**](PostQuoteBankModel.md) |  |  |
+| **idempotency_key** | **String** | A unique key, such as a UUID, that identifies this request and any retries of it. | [optional] |
 
 ### Return type
 

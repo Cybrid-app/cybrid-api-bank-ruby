@@ -12,7 +12,7 @@ All URIs are relative to *https://bank.sandbox.cybrid.app*
 
 ## create_bank
 
-> <BankBankModel> create_bank(post_bank_bank_model)
+> <BankBankModel> create_bank(post_bank_bank_model, opts)
 
 Create Bank
 
@@ -34,10 +34,13 @@ end
 
 api_instance = CybridApiBank::BanksBankApi.new
 post_bank_bank_model = CybridApiBank::PostBankBankModel.new({type: 'sandbox', name: 'name_example', supported_trading_symbols: ['supported_trading_symbols_example'], supported_fiat_account_assets: ['supported_fiat_account_assets_example'], supported_country_codes: ['supported_country_codes_example'], features: ['attestation_identity_records']}) # PostBankBankModel | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key, such as a UUID, that identifies this request and any retries of it.
+}
 
 begin
   # Create Bank
-  result = api_instance.create_bank(post_bank_bank_model)
+  result = api_instance.create_bank(post_bank_bank_model, opts)
   p result
 rescue CybridApiBank::ApiError => e
   puts "Error when calling BanksBankApi->create_bank: #{e}"
@@ -48,12 +51,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<BankBankModel>, Integer, Hash)> create_bank_with_http_info(post_bank_bank_model)
+> <Array(<BankBankModel>, Integer, Hash)> create_bank_with_http_info(post_bank_bank_model, opts)
 
 ```ruby
 begin
   # Create Bank
-  data, status_code, headers = api_instance.create_bank_with_http_info(post_bank_bank_model)
+  data, status_code, headers = api_instance.create_bank_with_http_info(post_bank_bank_model, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <BankBankModel>
@@ -67,6 +70,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **post_bank_bank_model** | [**PostBankBankModel**](PostBankBankModel.md) |  |  |
+| **idempotency_key** | **String** | A unique key, such as a UUID, that identifies this request and any retries of it. | [optional] |
 
 ### Return type
 

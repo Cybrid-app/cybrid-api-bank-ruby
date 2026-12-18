@@ -87,7 +87,7 @@ end
 
 ## create_transfer
 
-> <TransferBankModel> create_transfer(post_transfer_bank_model)
+> <TransferBankModel> create_transfer(post_transfer_bank_model, opts)
 
 Create Transfer
 
@@ -109,10 +109,13 @@ end
 
 api_instance = CybridApiBank::TransfersBankApi.new
 post_transfer_bank_model = CybridApiBank::PostTransferBankModel.new({quote_guid: 'quote_guid_example', transfer_type: 'funding'}) # PostTransferBankModel | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key, such as a UUID, that identifies this request and any retries of it.
+}
 
 begin
   # Create Transfer
-  result = api_instance.create_transfer(post_transfer_bank_model)
+  result = api_instance.create_transfer(post_transfer_bank_model, opts)
   p result
 rescue CybridApiBank::ApiError => e
   puts "Error when calling TransfersBankApi->create_transfer: #{e}"
@@ -123,12 +126,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<TransferBankModel>, Integer, Hash)> create_transfer_with_http_info(post_transfer_bank_model)
+> <Array(<TransferBankModel>, Integer, Hash)> create_transfer_with_http_info(post_transfer_bank_model, opts)
 
 ```ruby
 begin
   # Create Transfer
-  data, status_code, headers = api_instance.create_transfer_with_http_info(post_transfer_bank_model)
+  data, status_code, headers = api_instance.create_transfer_with_http_info(post_transfer_bank_model, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <TransferBankModel>
@@ -142,6 +145,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **post_transfer_bank_model** | [**PostTransferBankModel**](PostTransferBankModel.md) |  |  |
+| **idempotency_key** | **String** | A unique key, such as a UUID, that identifies this request and any retries of it. | [optional] |
 
 ### Return type
 

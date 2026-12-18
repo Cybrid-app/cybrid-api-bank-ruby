@@ -13,7 +13,7 @@ All URIs are relative to *https://bank.sandbox.cybrid.app*
 
 ## create_external_bank_account
 
-> <ExternalBankAccountBankModel> create_external_bank_account(post_external_bank_account_bank_model)
+> <ExternalBankAccountBankModel> create_external_bank_account(post_external_bank_account_bank_model, opts)
 
 Create ExternalBankAccount
 
@@ -35,10 +35,13 @@ end
 
 api_instance = CybridApiBank::ExternalBankAccountsBankApi.new
 post_external_bank_account_bank_model = CybridApiBank::PostExternalBankAccountBankModel.new({name: 'name_example', account_kind: 'plaid'}) # PostExternalBankAccountBankModel | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key, such as a UUID, that identifies this request and any retries of it.
+}
 
 begin
   # Create ExternalBankAccount
-  result = api_instance.create_external_bank_account(post_external_bank_account_bank_model)
+  result = api_instance.create_external_bank_account(post_external_bank_account_bank_model, opts)
   p result
 rescue CybridApiBank::ApiError => e
   puts "Error when calling ExternalBankAccountsBankApi->create_external_bank_account: #{e}"
@@ -49,12 +52,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ExternalBankAccountBankModel>, Integer, Hash)> create_external_bank_account_with_http_info(post_external_bank_account_bank_model)
+> <Array(<ExternalBankAccountBankModel>, Integer, Hash)> create_external_bank_account_with_http_info(post_external_bank_account_bank_model, opts)
 
 ```ruby
 begin
   # Create ExternalBankAccount
-  data, status_code, headers = api_instance.create_external_bank_account_with_http_info(post_external_bank_account_bank_model)
+  data, status_code, headers = api_instance.create_external_bank_account_with_http_info(post_external_bank_account_bank_model, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ExternalBankAccountBankModel>
@@ -68,6 +71,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **post_external_bank_account_bank_model** | [**PostExternalBankAccountBankModel**](PostExternalBankAccountBankModel.md) |  |  |
+| **idempotency_key** | **String** | A unique key, such as a UUID, that identifies this request and any retries of it. | [optional] |
 
 ### Return type
 

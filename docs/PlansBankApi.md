@@ -11,7 +11,7 @@ All URIs are relative to *https://bank.sandbox.cybrid.app*
 
 ## create_plan
 
-> <PlanBankModel> create_plan(post_plan_bank_model)
+> <PlanBankModel> create_plan(post_plan_bank_model, opts)
 
 Create Plan
 
@@ -33,10 +33,13 @@ end
 
 api_instance = CybridApiBank::PlansBankApi.new
 post_plan_bank_model = CybridApiBank::PostPlanBankModel.new({type: 'remittance', source_account: CybridApiBank::PostPlanSourceAccountBankModel.new({guid: 'guid_example'}), destination_account: CybridApiBank::PostPlanDestinationAccountBankModel.new({guid: 'guid_example'})}) # PostPlanBankModel | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key, such as a UUID, that identifies this request and any retries of it.
+}
 
 begin
   # Create Plan
-  result = api_instance.create_plan(post_plan_bank_model)
+  result = api_instance.create_plan(post_plan_bank_model, opts)
   p result
 rescue CybridApiBank::ApiError => e
   puts "Error when calling PlansBankApi->create_plan: #{e}"
@@ -47,12 +50,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<PlanBankModel>, Integer, Hash)> create_plan_with_http_info(post_plan_bank_model)
+> <Array(<PlanBankModel>, Integer, Hash)> create_plan_with_http_info(post_plan_bank_model, opts)
 
 ```ruby
 begin
   # Create Plan
-  data, status_code, headers = api_instance.create_plan_with_http_info(post_plan_bank_model)
+  data, status_code, headers = api_instance.create_plan_with_http_info(post_plan_bank_model, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <PlanBankModel>
@@ -66,6 +69,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **post_plan_bank_model** | [**PostPlanBankModel**](PostPlanBankModel.md) |  |  |
+| **idempotency_key** | **String** | A unique key, such as a UUID, that identifies this request and any retries of it. | [optional] |
 
 ### Return type
 

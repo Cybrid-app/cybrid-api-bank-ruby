@@ -11,7 +11,7 @@ All URIs are relative to *https://bank.sandbox.cybrid.app*
 
 ## create_identity_verification
 
-> <IdentityVerificationBankModel> create_identity_verification(post_identity_verification_bank_model)
+> <IdentityVerificationBankModel> create_identity_verification(post_identity_verification_bank_model, opts)
 
 Create Identity Verification
 
@@ -33,10 +33,13 @@ end
 
 api_instance = CybridApiBank::IdentityVerificationsBankApi.new
 post_identity_verification_bank_model = CybridApiBank::PostIdentityVerificationBankModel.new({type: 'kyc'}) # PostIdentityVerificationBankModel | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key, such as a UUID, that identifies this request and any retries of it.
+}
 
 begin
   # Create Identity Verification
-  result = api_instance.create_identity_verification(post_identity_verification_bank_model)
+  result = api_instance.create_identity_verification(post_identity_verification_bank_model, opts)
   p result
 rescue CybridApiBank::ApiError => e
   puts "Error when calling IdentityVerificationsBankApi->create_identity_verification: #{e}"
@@ -47,12 +50,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<IdentityVerificationBankModel>, Integer, Hash)> create_identity_verification_with_http_info(post_identity_verification_bank_model)
+> <Array(<IdentityVerificationBankModel>, Integer, Hash)> create_identity_verification_with_http_info(post_identity_verification_bank_model, opts)
 
 ```ruby
 begin
   # Create Identity Verification
-  data, status_code, headers = api_instance.create_identity_verification_with_http_info(post_identity_verification_bank_model)
+  data, status_code, headers = api_instance.create_identity_verification_with_http_info(post_identity_verification_bank_model, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <IdentityVerificationBankModel>
@@ -66,6 +69,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **post_identity_verification_bank_model** | [**PostIdentityVerificationBankModel**](PostIdentityVerificationBankModel.md) |  |  |
+| **idempotency_key** | **String** | A unique key, such as a UUID, that identifies this request and any retries of it. | [optional] |
 
 ### Return type
 

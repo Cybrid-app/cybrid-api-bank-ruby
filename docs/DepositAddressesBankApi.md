@@ -12,7 +12,7 @@ All URIs are relative to *https://bank.sandbox.cybrid.app*
 
 ## create_deposit_address
 
-> <DepositAddressBankModel> create_deposit_address(post_deposit_address_bank_model)
+> <DepositAddressBankModel> create_deposit_address(post_deposit_address_bank_model, opts)
 
 Create Deposit Address
 
@@ -34,10 +34,13 @@ end
 
 api_instance = CybridApiBank::DepositAddressesBankApi.new
 post_deposit_address_bank_model = CybridApiBank::PostDepositAddressBankModel.new({account_guid: 'account_guid_example'}) # PostDepositAddressBankModel | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key, such as a UUID, that identifies this request and any retries of it.
+}
 
 begin
   # Create Deposit Address
-  result = api_instance.create_deposit_address(post_deposit_address_bank_model)
+  result = api_instance.create_deposit_address(post_deposit_address_bank_model, opts)
   p result
 rescue CybridApiBank::ApiError => e
   puts "Error when calling DepositAddressesBankApi->create_deposit_address: #{e}"
@@ -48,12 +51,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<DepositAddressBankModel>, Integer, Hash)> create_deposit_address_with_http_info(post_deposit_address_bank_model)
+> <Array(<DepositAddressBankModel>, Integer, Hash)> create_deposit_address_with_http_info(post_deposit_address_bank_model, opts)
 
 ```ruby
 begin
   # Create Deposit Address
-  data, status_code, headers = api_instance.create_deposit_address_with_http_info(post_deposit_address_bank_model)
+  data, status_code, headers = api_instance.create_deposit_address_with_http_info(post_deposit_address_bank_model, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <DepositAddressBankModel>
@@ -67,6 +70,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **post_deposit_address_bank_model** | [**PostDepositAddressBankModel**](PostDepositAddressBankModel.md) |  |  |
+| **idempotency_key** | **String** | A unique key, such as a UUID, that identifies this request and any retries of it. | [optional] |
 
 ### Return type
 

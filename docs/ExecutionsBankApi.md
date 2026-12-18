@@ -11,7 +11,7 @@ All URIs are relative to *https://bank.sandbox.cybrid.app*
 
 ## create_execution
 
-> <ExecutionBankModel> create_execution(post_execution_bank_model)
+> <ExecutionBankModel> create_execution(post_execution_bank_model, opts)
 
 Create Execution
 
@@ -33,10 +33,13 @@ end
 
 api_instance = CybridApiBank::ExecutionsBankApi.new
 post_execution_bank_model = CybridApiBank::PostExecutionBankModel.new({plan_guid: 'plan_guid_example'}) # PostExecutionBankModel | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key, such as a UUID, that identifies this request and any retries of it.
+}
 
 begin
   # Create Execution
-  result = api_instance.create_execution(post_execution_bank_model)
+  result = api_instance.create_execution(post_execution_bank_model, opts)
   p result
 rescue CybridApiBank::ApiError => e
   puts "Error when calling ExecutionsBankApi->create_execution: #{e}"
@@ -47,12 +50,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ExecutionBankModel>, Integer, Hash)> create_execution_with_http_info(post_execution_bank_model)
+> <Array(<ExecutionBankModel>, Integer, Hash)> create_execution_with_http_info(post_execution_bank_model, opts)
 
 ```ruby
 begin
   # Create Execution
-  data, status_code, headers = api_instance.create_execution_with_http_info(post_execution_bank_model)
+  data, status_code, headers = api_instance.create_execution_with_http_info(post_execution_bank_model, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ExecutionBankModel>
@@ -66,6 +69,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **post_execution_bank_model** | [**PostExecutionBankModel**](PostExecutionBankModel.md) |  |  |
+| **idempotency_key** | **String** | A unique key, such as a UUID, that identifies this request and any retries of it. | [optional] |
 
 ### Return type
 

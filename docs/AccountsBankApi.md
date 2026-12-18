@@ -12,7 +12,7 @@ All URIs are relative to *https://bank.sandbox.cybrid.app*
 
 ## create_account
 
-> <AccountBankModel> create_account(post_account_bank_model)
+> <AccountBankModel> create_account(post_account_bank_model, opts)
 
 Create Account
 
@@ -34,10 +34,13 @@ end
 
 api_instance = CybridApiBank::AccountsBankApi.new
 post_account_bank_model = CybridApiBank::PostAccountBankModel.new({type: 'trading', asset: 'asset_example', name: 'name_example'}) # PostAccountBankModel | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key, such as a UUID, that identifies this request and any retries of it.
+}
 
 begin
   # Create Account
-  result = api_instance.create_account(post_account_bank_model)
+  result = api_instance.create_account(post_account_bank_model, opts)
   p result
 rescue CybridApiBank::ApiError => e
   puts "Error when calling AccountsBankApi->create_account: #{e}"
@@ -48,12 +51,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<AccountBankModel>, Integer, Hash)> create_account_with_http_info(post_account_bank_model)
+> <Array(<AccountBankModel>, Integer, Hash)> create_account_with_http_info(post_account_bank_model, opts)
 
 ```ruby
 begin
   # Create Account
-  data, status_code, headers = api_instance.create_account_with_http_info(post_account_bank_model)
+  data, status_code, headers = api_instance.create_account_with_http_info(post_account_bank_model, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <AccountBankModel>
@@ -67,6 +70,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **post_account_bank_model** | [**PostAccountBankModel**](PostAccountBankModel.md) |  |  |
+| **idempotency_key** | **String** | A unique key, such as a UUID, that identifies this request and any retries of it. | [optional] |
 
 ### Return type
 

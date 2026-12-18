@@ -13,7 +13,7 @@ All URIs are relative to *https://bank.sandbox.cybrid.app*
 
 ## create_deposit_bank_account
 
-> <DepositBankAccountBankModel> create_deposit_bank_account(post_deposit_bank_account_bank_model)
+> <DepositBankAccountBankModel> create_deposit_bank_account(post_deposit_bank_account_bank_model, opts)
 
 Create Deposit Bank Account
 
@@ -35,10 +35,13 @@ end
 
 api_instance = CybridApiBank::DepositBankAccountsBankApi.new
 post_deposit_bank_account_bank_model = CybridApiBank::PostDepositBankAccountBankModel.new({type: 'main', account_guid: 'account_guid_example'}) # PostDepositBankAccountBankModel | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key, such as a UUID, that identifies this request and any retries of it.
+}
 
 begin
   # Create Deposit Bank Account
-  result = api_instance.create_deposit_bank_account(post_deposit_bank_account_bank_model)
+  result = api_instance.create_deposit_bank_account(post_deposit_bank_account_bank_model, opts)
   p result
 rescue CybridApiBank::ApiError => e
   puts "Error when calling DepositBankAccountsBankApi->create_deposit_bank_account: #{e}"
@@ -49,12 +52,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<DepositBankAccountBankModel>, Integer, Hash)> create_deposit_bank_account_with_http_info(post_deposit_bank_account_bank_model)
+> <Array(<DepositBankAccountBankModel>, Integer, Hash)> create_deposit_bank_account_with_http_info(post_deposit_bank_account_bank_model, opts)
 
 ```ruby
 begin
   # Create Deposit Bank Account
-  data, status_code, headers = api_instance.create_deposit_bank_account_with_http_info(post_deposit_bank_account_bank_model)
+  data, status_code, headers = api_instance.create_deposit_bank_account_with_http_info(post_deposit_bank_account_bank_model, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <DepositBankAccountBankModel>
@@ -68,6 +71,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **post_deposit_bank_account_bank_model** | [**PostDepositBankAccountBankModel**](PostDepositBankAccountBankModel.md) |  |  |
+| **idempotency_key** | **String** | A unique key, such as a UUID, that identifies this request and any retries of it. | [optional] |
 
 ### Return type
 

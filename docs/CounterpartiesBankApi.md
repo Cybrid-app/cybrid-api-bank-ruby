@@ -11,7 +11,7 @@ All URIs are relative to *https://bank.sandbox.cybrid.app*
 
 ## create_counterparty
 
-> <CounterpartyBankModel> create_counterparty(post_counterparty_bank_model)
+> <CounterpartyBankModel> create_counterparty(post_counterparty_bank_model, opts)
 
 Create Counterparty
 
@@ -33,10 +33,13 @@ end
 
 api_instance = CybridApiBank::CounterpartiesBankApi.new
 post_counterparty_bank_model = CybridApiBank::PostCounterpartyBankModel.new({type: 'business', address: CybridApiBank::PostCounterpartyAddressBankModel.new({country_code: 'country_code_example'})}) # PostCounterpartyBankModel | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key, such as a UUID, that identifies this request and any retries of it.
+}
 
 begin
   # Create Counterparty
-  result = api_instance.create_counterparty(post_counterparty_bank_model)
+  result = api_instance.create_counterparty(post_counterparty_bank_model, opts)
   p result
 rescue CybridApiBank::ApiError => e
   puts "Error when calling CounterpartiesBankApi->create_counterparty: #{e}"
@@ -47,12 +50,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<CounterpartyBankModel>, Integer, Hash)> create_counterparty_with_http_info(post_counterparty_bank_model)
+> <Array(<CounterpartyBankModel>, Integer, Hash)> create_counterparty_with_http_info(post_counterparty_bank_model, opts)
 
 ```ruby
 begin
   # Create Counterparty
-  data, status_code, headers = api_instance.create_counterparty_with_http_info(post_counterparty_bank_model)
+  data, status_code, headers = api_instance.create_counterparty_with_http_info(post_counterparty_bank_model, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <CounterpartyBankModel>
@@ -66,6 +69,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **post_counterparty_bank_model** | [**PostCounterpartyBankModel**](PostCounterpartyBankModel.md) |  |  |
+| **idempotency_key** | **String** | A unique key, such as a UUID, that identifies this request and any retries of it. | [optional] |
 
 ### Return type
 

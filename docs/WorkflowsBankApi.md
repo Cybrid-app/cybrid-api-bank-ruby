@@ -11,7 +11,7 @@ All URIs are relative to *https://bank.sandbox.cybrid.app*
 
 ## create_workflow
 
-> <WorkflowBankModel> create_workflow(post_workflow_bank_model)
+> <WorkflowBankModel> create_workflow(post_workflow_bank_model, opts)
 
 Create Workflow
 
@@ -33,10 +33,13 @@ end
 
 api_instance = CybridApiBank::WorkflowsBankApi.new
 post_workflow_bank_model = CybridApiBank::PostWorkflowBankModel.new({type: 'plaid'}) # PostWorkflowBankModel | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key, such as a UUID, that identifies this request and any retries of it.
+}
 
 begin
   # Create Workflow
-  result = api_instance.create_workflow(post_workflow_bank_model)
+  result = api_instance.create_workflow(post_workflow_bank_model, opts)
   p result
 rescue CybridApiBank::ApiError => e
   puts "Error when calling WorkflowsBankApi->create_workflow: #{e}"
@@ -47,12 +50,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<WorkflowBankModel>, Integer, Hash)> create_workflow_with_http_info(post_workflow_bank_model)
+> <Array(<WorkflowBankModel>, Integer, Hash)> create_workflow_with_http_info(post_workflow_bank_model, opts)
 
 ```ruby
 begin
   # Create Workflow
-  data, status_code, headers = api_instance.create_workflow_with_http_info(post_workflow_bank_model)
+  data, status_code, headers = api_instance.create_workflow_with_http_info(post_workflow_bank_model, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <WorkflowBankModel>
@@ -66,6 +69,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **post_workflow_bank_model** | [**PostWorkflowBankModel**](PostWorkflowBankModel.md) |  |  |
+| **idempotency_key** | **String** | A unique key, such as a UUID, that identifies this request and any retries of it. | [optional] |
 
 ### Return type
 

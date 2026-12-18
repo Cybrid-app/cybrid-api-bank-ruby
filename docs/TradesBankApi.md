@@ -11,7 +11,7 @@ All URIs are relative to *https://bank.sandbox.cybrid.app*
 
 ## create_trade
 
-> <TradeBankModel> create_trade(post_trade_bank_model)
+> <TradeBankModel> create_trade(post_trade_bank_model, opts)
 
 Create Trade
 
@@ -33,10 +33,13 @@ end
 
 api_instance = CybridApiBank::TradesBankApi.new
 post_trade_bank_model = CybridApiBank::PostTradeBankModel.new({quote_guid: 'quote_guid_example'}) # PostTradeBankModel | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key, such as a UUID, that identifies this request and any retries of it.
+}
 
 begin
   # Create Trade
-  result = api_instance.create_trade(post_trade_bank_model)
+  result = api_instance.create_trade(post_trade_bank_model, opts)
   p result
 rescue CybridApiBank::ApiError => e
   puts "Error when calling TradesBankApi->create_trade: #{e}"
@@ -47,12 +50,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<TradeBankModel>, Integer, Hash)> create_trade_with_http_info(post_trade_bank_model)
+> <Array(<TradeBankModel>, Integer, Hash)> create_trade_with_http_info(post_trade_bank_model, opts)
 
 ```ruby
 begin
   # Create Trade
-  data, status_code, headers = api_instance.create_trade_with_http_info(post_trade_bank_model)
+  data, status_code, headers = api_instance.create_trade_with_http_info(post_trade_bank_model, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <TradeBankModel>
@@ -66,6 +69,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **post_trade_bank_model** | [**PostTradeBankModel**](PostTradeBankModel.md) |  |  |
+| **idempotency_key** | **String** | A unique key, such as a UUID, that identifies this request and any retries of it. | [optional] |
 
 ### Return type
 
