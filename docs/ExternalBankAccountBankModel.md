@@ -15,14 +15,14 @@
 | **created_at** | **Time** | ISO8601 datetime the record was created at. | [optional] |
 | **updated_at** | **Time** | ISO8601 datetime the record was last updated at. | [optional] |
 | **usable_at** | **Time** | ISO8601 datetime from which the destination can be used for a withdrawal. Null when no minimum age applies. | [optional] |
-| **plaid_institution_id** | **String** | The Plaid institution ID for the account. | [optional] |
-| **plaid_account_mask** | **String** | The account number mask for the account. | [optional] |
-| **plaid_account_name** | **String** | The name for the account. | [optional] |
+| **plaid_institution_id** | **String** | The Plaid institution ID for the account. Not returned (null) for accounts linked through Plaid (account_kind &#x60;plaid&#x60;). | [optional] |
+| **plaid_account_mask** | **String** | The account number mask for the account. Not returned (null) for accounts linked through Plaid (account_kind &#x60;plaid&#x60;). | [optional] |
+| **plaid_account_name** | **String** | The name for the account. Not returned (null) for accounts linked through Plaid (account_kind &#x60;plaid&#x60;). | [optional] |
 | **state** | **String** | The state of the external bank account; one of storing, completed, failed, refresh_required, unverified, deleting, deleted, pending, reviewing, or expired. | [optional] |
 | **failure_code** | **String** | The failure code for the failed external bank account. | [optional] |
-| **balance_updated_at** | **Time** | The timestamp that the balance information was last updated at. | [optional] |
+| **balance_updated_at** | **Time** | The timestamp that the balance information was last updated at. Not returned (null) for accounts linked through Plaid (account_kind &#x60;plaid&#x60;). | [optional] |
 | **balances** | [**ExternalBankAccountBalancesBankModel**](ExternalBankAccountBalancesBankModel.md) |  | [optional] |
-| **pii** | [**Array&lt;ExternalBankAccountPiiInnerBankModel&gt;**](ExternalBankAccountPiiInnerBankModel.md) | The account holder information. | [optional] |
+| **pii** | [**Array&lt;ExternalBankAccountPiiInnerBankModel&gt;**](ExternalBankAccountPiiInnerBankModel.md) | The account holder information. Not returned (null) for accounts linked through Plaid (account_kind &#x60;plaid&#x60;). | [optional] |
 
 ## Example
 
