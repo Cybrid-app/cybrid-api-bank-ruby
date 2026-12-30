@@ -6,6 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **type** | **String** | The account type; one of trading, fee, fiat, gas, reserve, invoice_operations, or storage. | [optional] |
 | **guid** | **String** | Auto-generated unique identifier for the account. | [optional] |
+| **external_id** | **String** | Your identifier for the record, set on create; null when none was set. | [optional] |
 | **created_at** | **Time** | ISO8601 datetime the record was created at. | [optional] |
 | **updated_at** | **Time** | ISO8601 datetime the record was last updated at. | [optional] |
 | **asset** | **String** | The asset code. | [optional] |
@@ -26,6 +27,7 @@ require 'cybrid_api_bank_ruby'
 instance = CybridApiBank::AccountBankModel.new(
   type: null,
   guid: null,
+  external_id: null,
   created_at: null,
   updated_at: null,
   asset: null,

@@ -5,6 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **guid** | **String** | Auto-generated unique identifier for the bank. |  |
+| **external_id** | **String** | Your identifier for the record, set on create; null when none was set. | [optional] |
 | **organization_guid** | **String** | The organization&#39;s identifier. |  |
 | **name** | **String** | The bank&#39;s name. |  |
 | **type** | **String** | The bank type; one of sandbox or production. |  |
@@ -24,6 +25,7 @@ require 'cybrid_api_bank_ruby'
 
 instance = CybridApiBank::BankBankModel.new(
   guid: null,
+  external_id: null,
   organization_guid: null,
   name: null,
   type: null,

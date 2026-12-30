@@ -5,6 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **guid** | **String** | Auto-generated unique identifier for the wallet. | [optional] |
+| **external_id** | **String** | Your identifier for the record, set on create; null when none was set. | [optional] |
 | **name** | **String** | The name of the wallet. | [optional] |
 | **asset** | **String** | The asset code. | [optional] |
 | **environment** | **String** | The environment that the wallet is configured for; one of sandbox or production. | [optional] |
@@ -26,6 +27,7 @@ require 'cybrid_api_bank_ruby'
 
 instance = CybridApiBank::ExternalWalletBankModel.new(
   guid: null,
+  external_id: null,
   name: null,
   asset: null,
   environment: null,

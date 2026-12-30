@@ -191,6 +191,7 @@ opts = {
   bank_guid: 'bank_guid_example', # String | Comma separated bank_guids to list counterparties for.
   customer_guid: 'customer_guid_example', # String | Comma separated customer_guids to list counterparties for.
   guid: 'guid_example', # String | Comma separated counterparty_guids to list counterparties for.
+  external_id: 'external_id_example', # String | Comma separated external_ids to list counterparties for.
   label: 'label_example', # String | Comma separated labels to list counterparties for.
   include_pii: true # Boolean | Include PII in the response (requires **counterparties:pii:read** scope).
 }
@@ -232,6 +233,7 @@ end
 | **bank_guid** | **String** | Comma separated bank_guids to list counterparties for. | [optional] |
 | **customer_guid** | **String** | Comma separated customer_guids to list counterparties for. | [optional] |
 | **guid** | **String** | Comma separated counterparty_guids to list counterparties for. | [optional] |
+| **external_id** | **String** | Comma separated external_ids to list counterparties for. | [optional] |
 | **label** | **String** | Comma separated labels to list counterparties for. | [optional] |
 | **include_pii** | **Boolean** | Include PII in the response (requires **counterparties:pii:read** scope). | [optional] |
 

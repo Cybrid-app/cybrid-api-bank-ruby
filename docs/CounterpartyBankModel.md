@@ -5,6 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **guid** | **String** | Auto-generated unique identifier for the counterparty. | [optional] |
+| **external_id** | **String** | Your identifier for the record, set on create; null when none was set. | [optional] |
 | **type** | **String** | The counterparty type; one of business or individual. | [optional] |
 | **bank_guid** | **String** | Auto-generated unique identifier for the counterparty&#39;s bank. | [optional] |
 | **customer_guid** | **String** | Auto-generated unique identifier for the counterparty&#39;s customer. | [optional] |
@@ -29,6 +30,7 @@ require 'cybrid_api_bank_ruby'
 
 instance = CybridApiBank::CounterpartyBankModel.new(
   guid: null,
+  external_id: null,
   type: null,
   bank_guid: null,
   customer_guid: null,

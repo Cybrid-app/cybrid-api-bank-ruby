@@ -5,6 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **guid** | **String** | Auto-generated unique identifier for the transfer. | [optional] |
+| **external_id** | **String** | Your identifier for the record, set on create; null when none was set. | [optional] |
 | **transfer_type** | **String** | The type of transfer; one of funding, book, crypto, instant_funding, funding_return, crypto_return, loss_recovery, inter_account, lightning, instant_funding_return, loss_coverage, or loss_reclaim. | [optional] |
 | **bank_guid** | **String** | The associated bank&#39;s identifier. | [optional] |
 | **customer_guid** | **String** | The associated customer&#39;s identifier. | [optional] |
@@ -47,6 +48,7 @@ require 'cybrid_api_bank_ruby'
 
 instance = CybridApiBank::TransferBankModel.new(
   guid: null,
+  external_id: null,
   transfer_type: null,
   bank_guid: null,
   customer_guid: null,

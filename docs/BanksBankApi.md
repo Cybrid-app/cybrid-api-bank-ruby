@@ -185,7 +185,8 @@ opts = {
   page: 56, # Integer | The page index to retrieve.
   per_page: 56, # Integer | The number of entities per page to return.
   type: 'type_example', # String | Comma separated types to list banks for.
-  guid: 'guid_example' # String | Comma separated bank_guids to list banks for.
+  guid: 'guid_example', # String | Comma separated bank_guids to list banks for.
+  external_id: 'external_id_example' # String | Comma separated external_ids to list banks for.
 }
 
 begin
@@ -223,6 +224,7 @@ end
 | **per_page** | **Integer** | The number of entities per page to return. | [optional] |
 | **type** | **String** | Comma separated types to list banks for. | [optional] |
 | **guid** | **String** | Comma separated bank_guids to list banks for. | [optional] |
+| **external_id** | **String** | Comma separated external_ids to list banks for. | [optional] |
 
 ### Return type
 

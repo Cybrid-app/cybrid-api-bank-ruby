@@ -15,7 +15,7 @@ All URIs are relative to *https://bank.sandbox.cybrid.app*
 
 Create Execution
 
-Creates an execution.  ## Create a plan execution  | State | Description | |-------|-------------| | storing | The Platform is storing the execution details in our private store | | executing | The Platform is executing the plan | | completed | The Platform has successfully completed the plan execution | | failed | The Platform was not able to successfully complete the plan execution |  ## Remittance failure codes  | Code | Description | |------|-------------| | compliance_rejection | The payout was rejected due to a compliance or sanctions screening hit | | invalid_destination | The payout was rejected because the beneficiary details are invalid or not accepted by the payout partner | | party_name_invalid | The payout was rejected due to invalid sender or beneficiary name fields | | cancelled | The payout was cancelled | | reversed | The payout was reversed | | external_vendor_error | The payout failed due to vendor-side limits, transient unavailability, or duplicate detection | | market_volatility | The payout failed due to market volatility preventing quote execution | | no_quote | The payout failed because no valid payout quote was available | | internal_server_error | The payout failed due to an internal platform error | | invalid_quote_amount | The payout failed due to an invalid quote amount | | not_filled | The payout could not be filled |  Required scope: **executions:execute**
+Creates an execution.  After a `409` with `external_id_already_exists`, list executions by `external_id` and check that the customer, accounts, amount, asset and counterparty of the execution's plan match the payment you meant to make before treating it as done. An empty list or a mismatch is a conflict, not a success.  ## Create a plan execution  | State | Description | |-------|-------------| | storing | The Platform is storing the execution details in our private store | | executing | The Platform is executing the plan | | completed | The Platform has successfully completed the plan execution | | failed | The Platform was not able to successfully complete the plan execution |  ## Remittance failure codes  | Code | Description | |------|-------------| | compliance_rejection | The payout was rejected due to a compliance or sanctions screening hit | | invalid_destination | The payout was rejected because the beneficiary details are invalid or not accepted by the payout partner | | party_name_invalid | The payout was rejected due to invalid sender or beneficiary name fields | | cancelled | The payout was cancelled | | reversed | The payout was reversed | | external_vendor_error | The payout failed due to vendor-side limits, transient unavailability, or duplicate detection | | market_volatility | The payout failed due to market volatility preventing quote execution | | no_quote | The payout failed because no valid payout quote was available | | internal_server_error | The payout failed due to an internal platform error | | invalid_quote_amount | The payout failed due to an invalid quote amount | | not_filled | The payout could not be filled |  Required scope: **executions:execute**
 
 ### Examples
 
@@ -185,6 +185,7 @@ opts = {
   per_page: 56, # Integer | The number of entities per page to return.
   guid: 'guid_example', # String | Comma separated execution_guids to list executions for.
   plan_guid: 'plan_guid_example', # String | Comma separated plan_guids to list executions for.
+  external_id: 'external_id_example', # String | Comma separated external_ids to list executions for.
   bank_guid: 'bank_guid_example', # String | Comma separated bank_guids to list executions for.
   customer_guid: 'customer_guid_example', # String | Comma separated customer_guids to list executions for.
   type: 'type_example', # String | Comma separated types to list executions for.
@@ -232,6 +233,7 @@ end
 | **per_page** | **Integer** | The number of entities per page to return. | [optional] |
 | **guid** | **String** | Comma separated execution_guids to list executions for. | [optional] |
 | **plan_guid** | **String** | Comma separated plan_guids to list executions for. | [optional] |
+| **external_id** | **String** | Comma separated external_ids to list executions for. | [optional] |
 | **bank_guid** | **String** | Comma separated bank_guids to list executions for. | [optional] |
 | **customer_guid** | **String** | Comma separated customer_guids to list executions for. | [optional] |
 | **type** | **String** | Comma separated types to list executions for. | [optional] |

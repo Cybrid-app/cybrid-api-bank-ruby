@@ -185,6 +185,7 @@ opts = {
   page: 56, # Integer | The page index to retrieve.
   per_page: 56, # Integer | The number of entities per page to return.
   guid: 'guid_example', # String | Comma separated guids to list deposit addresses for.
+  external_id: 'external_id_example', # String | Comma separated external_ids to list deposit addresses for.
   bank_guid: 'bank_guid_example', # String | Comma separated bank_guids to list deposit addresses for.
   customer_guid: 'customer_guid_example', # String | Comma separated customer_guids to list deposit addresses for.
   label: 'label_example' # String | Comma separated labels to list deposit addresses for.
@@ -224,6 +225,7 @@ end
 | **page** | **Integer** | The page index to retrieve. | [optional] |
 | **per_page** | **Integer** | The number of entities per page to return. | [optional] |
 | **guid** | **String** | Comma separated guids to list deposit addresses for. | [optional] |
+| **external_id** | **String** | Comma separated external_ids to list deposit addresses for. | [optional] |
 | **bank_guid** | **String** | Comma separated bank_guids to list deposit addresses for. | [optional] |
 | **customer_guid** | **String** | Comma separated customer_guids to list deposit addresses for. | [optional] |
 | **label** | **String** | Comma separated labels to list deposit addresses for. | [optional] |

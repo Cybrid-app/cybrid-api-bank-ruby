@@ -184,6 +184,7 @@ opts = {
   page: 56, # Integer | The page index to retrieve.
   per_page: 56, # Integer | The number of entities per page to return.
   guid: 'guid_example', # String | Comma separated workflow_guids to list workflows for.
+  external_id: 'external_id_example', # String | Comma separated external_ids to list workflows for.
   bank_guid: 'bank_guid_example', # String | Comma separated bank_guids to list workflows for.
   customer_guid: 'customer_guid_example' # String | Comma separated customer_guids to list workflows for.
 }
@@ -222,6 +223,7 @@ end
 | **page** | **Integer** | The page index to retrieve. | [optional] |
 | **per_page** | **Integer** | The number of entities per page to return. | [optional] |
 | **guid** | **String** | Comma separated workflow_guids to list workflows for. | [optional] |
+| **external_id** | **String** | Comma separated external_ids to list workflows for. | [optional] |
 | **bank_guid** | **String** | Comma separated bank_guids to list workflows for. | [optional] |
 | **customer_guid** | **String** | Comma separated customer_guids to list workflows for. | [optional] |
 

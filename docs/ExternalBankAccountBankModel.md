@@ -5,6 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **guid** | **String** | Auto-generated unique identifier for the account. | [optional] |
+| **external_id** | **String** | Your identifier for the record, set on create; null when none was set. | [optional] |
 | **name** | **String** | The name of the account. | [optional] |
 | **asset** | **String** | The asset code. | [optional] |
 | **account_kind** | **String** | The type of account; one of plaid, plaid_processor_token, or raw_routing_details. | [optional] |
@@ -31,6 +32,7 @@ require 'cybrid_api_bank_ruby'
 
 instance = CybridApiBank::ExternalBankAccountBankModel.new(
   guid: null,
+  external_id: null,
   name: null,
   asset: null,
   account_kind: null,

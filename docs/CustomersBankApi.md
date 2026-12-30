@@ -191,6 +191,7 @@ opts = {
   type: 'type_example', # String | Comma separated types to list customers for.
   bank_guid: 'bank_guid_example', # String | Comma separated bank_guids to list customers for.
   guid: 'guid_example', # String | Comma separated customer_guids to list customers for.
+  external_id: 'external_id_example', # String | Comma separated external_ids to list customers for.
   label: 'label_example', # String | Comma separated labels to list customers for.
   include_pii: true # Boolean | Include PII in the response (requires **customers:pii:read** scope).
 }
@@ -231,6 +232,7 @@ end
 | **type** | **String** | Comma separated types to list customers for. | [optional] |
 | **bank_guid** | **String** | Comma separated bank_guids to list customers for. | [optional] |
 | **guid** | **String** | Comma separated customer_guids to list customers for. | [optional] |
+| **external_id** | **String** | Comma separated external_ids to list customers for. | [optional] |
 | **label** | **String** | Comma separated labels to list customers for. | [optional] |
 | **include_pii** | **Boolean** | Include PII in the response (requires **customers:pii:read** scope). | [optional] |
 

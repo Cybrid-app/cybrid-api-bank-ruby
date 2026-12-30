@@ -188,6 +188,7 @@ opts = {
   page: 56, # Integer | The page index to retrieve.
   per_page: 56, # Integer | The number of entities per page to return.
   guid: 'guid_example', # String | Comma separated guids to list identity verifications for.
+  external_id: 'external_id_example', # String | Comma separated external_ids to list identity verifications for.
   bank_guid: 'bank_guid_example', # String | Comma separated bank_guids to list identity verifications for.
   customer_guid: 'customer_guid_example', # String | Comma separated customer_guids to list identity verifications for.
   counterparty_guid: 'counterparty_guid_example', # String | Comma separated counterparty_guids to list identity verifications for.
@@ -231,6 +232,7 @@ end
 | **page** | **Integer** | The page index to retrieve. | [optional] |
 | **per_page** | **Integer** | The number of entities per page to return. | [optional] |
 | **guid** | **String** | Comma separated guids to list identity verifications for. | [optional] |
+| **external_id** | **String** | Comma separated external_ids to list identity verifications for. | [optional] |
 | **bank_guid** | **String** | Comma separated bank_guids to list identity verifications for. | [optional] |
 | **customer_guid** | **String** | Comma separated customer_guids to list identity verifications for. | [optional] |
 | **counterparty_guid** | **String** | Comma separated counterparty_guids to list identity verifications for. | [optional] |

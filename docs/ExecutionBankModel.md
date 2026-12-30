@@ -5,6 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **guid** | **String** | Auto-generated unique identifier for the quote. |  |
+| **external_id** | **String** | Your identifier for the record, set on create; null when none was set. | [optional] |
 | **type** | **String** | The type of product the plan is for; one of remittance, bill_pay, disbursement, invoice_pay, deposit, withdrawal, conversion, rebalance, deposit_return, withdrawal_return, or payout_return. |  |
 | **plan_guid** | **String** | The unique identifier for the plan. |  |
 | **bank_guid** | **String** | The unique identifier for the bank. | [optional] |
@@ -33,6 +34,7 @@ require 'cybrid_api_bank_ruby'
 
 instance = CybridApiBank::ExecutionBankModel.new(
   guid: null,
+  external_id: null,
   type: null,
   plan_guid: null,
   bank_guid: null,

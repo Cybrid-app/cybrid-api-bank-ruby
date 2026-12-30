@@ -23,6 +23,7 @@
 | **external_wallet_guid** | **String** | The customer&#39;s external wallet&#39;s identifier. Optional when transfer_type is crypto. | [optional] |
 | **expected_behaviours** | **Array&lt;String&gt;** | The optional expected behaviour to simulate. Only applicable for transfers under sandbox banks. The force_review behaviour will force the transfer to be reviewed for funding, instant_funding and crypto transfers. | [optional] |
 | **labels** | **Array&lt;String&gt;** | The labels associated with the transfer. | [optional] |
+| **external_id** | **String** | Your own identifier for the record, set once; must match the regex &#x60;^[A-Za-z0-9_:.-]+$&#x60;. Use a value no one can guess (a random UUID, or a UUIDv5 or HMAC from a secret namespace), never a sequence. Send an &#x60;Idempotency-Key&#x60; with it. After a &#x60;409&#x60;, fetch the record by &#x60;external_id&#x60; and check it matches your request before treating the create as done. | [optional] |
 
 ## Example
 
@@ -48,7 +49,8 @@ instance = CybridApiBank::PostTransferBankModel.new(
   destination_account_guid: null,
   external_wallet_guid: null,
   expected_behaviours: null,
-  labels: null
+  labels: null,
+  external_id: null
 )
 ```
 

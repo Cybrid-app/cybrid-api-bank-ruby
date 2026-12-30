@@ -5,6 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **guid** | **String** | Auto-generated unique identifier for the trade. | [optional] |
+| **external_id** | **String** | Your identifier for the record, set on create; null when none was set. | [optional] |
 | **trade_type** | **String** | The type of trade; one of platform, liquidation, or exit. | [optional] |
 | **customer_guid** | **String** | The associated customer&#39;s identifier. | [optional] |
 | **quote_guid** | **String** | The associated quote&#39;s identifier. | [optional] |
@@ -28,6 +29,7 @@ require 'cybrid_api_bank_ruby'
 
 instance = CybridApiBank::TradeBankModel.new(
   guid: null,
+  external_id: null,
   trade_type: null,
   customer_guid: null,
   quote_guid: null,

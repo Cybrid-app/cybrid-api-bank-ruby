@@ -5,6 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **guid** | **String** | Auto-generated unique identifier for the customer. | [optional] |
+| **external_id** | **String** | Your identifier for the record, set on create; null when none was set. | [optional] |
 | **bank_guid** | **String** | Auto-generated unique identifier for the customer&#39;s bank. | [optional] |
 | **type** | **String** | The customer type; one of business or individual. | [optional] |
 | **created_at** | **Time** | ISO8601 datetime the record was created at. | [optional] |
@@ -31,6 +32,7 @@ require 'cybrid_api_bank_ruby'
 
 instance = CybridApiBank::CustomerBankModel.new(
   guid: null,
+  external_id: null,
   bank_guid: null,
   type: null,
   created_at: null,

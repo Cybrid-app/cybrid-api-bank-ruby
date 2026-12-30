@@ -5,6 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **guid** | **String** | Auto-generated unique identifier for the identity verification. | [optional] |
+| **external_id** | **String** | Your identifier for the record, set on create; null when none was set. | [optional] |
 | **name** | **String** | The name of the deposit address. | [optional] |
 | **bank_guid** | **String** | The address&#39; bank identifier. | [optional] |
 | **customer_guid** | **String** | The address&#39; customer identifier. | [optional] |
@@ -25,6 +26,7 @@ require 'cybrid_api_bank_ruby'
 
 instance = CybridApiBank::DepositAddressBankModel.new(
   guid: null,
+  external_id: null,
   name: null,
   bank_guid: null,
   customer_guid: null,

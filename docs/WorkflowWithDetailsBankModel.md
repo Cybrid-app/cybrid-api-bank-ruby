@@ -5,6 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **guid** | **String** | Auto-generated unique identifier for the workflow. | [optional] |
+| **external_id** | **String** | Your identifier for the record, set on create; null when none was set. | [optional] |
 | **bank_guid** | **String** | The associated banks&#39;s identifier. | [optional] |
 | **customer_guid** | **String** | The associated customer&#39;s identifier. | [optional] |
 | **type** | **String** | The type of workflow; one of plaid. | [optional] |
@@ -21,6 +22,7 @@ require 'cybrid_api_bank_ruby'
 
 instance = CybridApiBank::WorkflowWithDetailsBankModel.new(
   guid: null,
+  external_id: null,
   bank_guid: null,
   customer_guid: null,
   type: null,

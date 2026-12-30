@@ -266,6 +266,7 @@ opts = {
   page: 56, # Integer | The page index to retrieve.
   per_page: 56, # Integer | The number of entities per page to return.
   guid: 'guid_example', # String | Comma separated external_bank_account_guids to list external_bank_accounts for.
+  external_id: 'external_id_example', # String | Comma separated external_ids to list external bank accounts for.
   bank_guid: 'bank_guid_example', # String | Comma separated bank_guids to list external_bank_accounts for.
   customer_guid: 'customer_guid_example', # String | Comma separated customer_guids to list external_bank_accounts for.
   counterparty_guid: 'counterparty_guid_example', # String | Comma separated counterparty_guids to list external_bank_accounts for.
@@ -308,6 +309,7 @@ end
 | **page** | **Integer** | The page index to retrieve. | [optional] |
 | **per_page** | **Integer** | The number of entities per page to return. | [optional] |
 | **guid** | **String** | Comma separated external_bank_account_guids to list external_bank_accounts for. | [optional] |
+| **external_id** | **String** | Comma separated external_ids to list external bank accounts for. | [optional] |
 | **bank_guid** | **String** | Comma separated bank_guids to list external_bank_accounts for. | [optional] |
 | **customer_guid** | **String** | Comma separated customer_guids to list external_bank_accounts for. | [optional] |
 | **counterparty_guid** | **String** | Comma separated counterparty_guids to list external_bank_accounts for. | [optional] |
